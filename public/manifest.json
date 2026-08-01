@@ -1,0 +1,21 @@
+{
+  "name": "linecodesx — Full-Stack разработчик",
+  "short_name": "linecodesx",
+  "description": "Портфолио Full-Stack разработчика Хачатура. Разработка сайтов под ключ.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64",
+      "type": "image/x-icon"
+    }
+  ]
+}

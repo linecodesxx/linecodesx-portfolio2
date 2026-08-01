@@ -1,11 +1,83 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import "../styles/global.css";
+import Navbar from "../components/Navbar";
+import About from "../sections/About.astro";
+import Hero from "../sections/Hero.astro";
+import Projects from "../sections/Projects";
+import Skills from "../sections/Skills.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const siteUrl = "https://linecodesx.vercel.app";
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	name: "Хачатур",
+	jobTitle: "Full-Stack разработчик",
+	 url: siteUrl,
+	worksFor: {
+		"@type": "Organization",
+		name: "linecodesx",
+	},
+};
+
+const websiteJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "WebSite",
+	name: "linecodesx — Full-Stack разработчик",
+	url: siteUrl,
+	potentialAction: {
+		"@type": "SearchAction",
+		target: `${siteUrl}/?q={search_term_string}`,
+		"query-input": "required name=search_term_string",
+	},
+};
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+
+		<title>Хачатур — Full-Stack разработчик | linecodesx</title>
+		<meta name="description" content="Full-Stack разработчик Хачатур. Разработка сайтов под ключ: React, Astro, Next.js, NestJS, Node.js, Python. Портфолио проектов и услуг." />
+		<meta name="robots" content="index, follow" />
+		<meta name="theme-color" content="#0a0a0a" />
+		<link rel="canonical" href={siteUrl} />
+
+		<!-- Open Graph -->
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Хачатур — Full-Stack разработчик | linecodesx" />
+		<meta property="og:description" content="Full-Stack разработчик Хачатур. Разработка сайтов под ключ: React, Astro, Next.js, NestJS, Node.js, Python. Портфолио проектов и услуг." />
+		<meta property="og:url" content={siteUrl} />
+		<meta property="og:image" content={`${siteUrl}/favicon.svg`} />
+		<meta property="og:locale" content="ru_RU" />
+		<meta property="og:site_name" content="linecodesx" />
+
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="Хачатур — Full-Stack разработчик | linecodesx" />
+		<meta name="twitter:description" content="Full-Stack разработчик Хачатур. Разработка сайтов под ключ: React, Astro, Next.js, NestJS, Node.js, Python." />
+		<meta name="twitter:image" content={`${siteUrl}/favicon.svg`} />
+
+		<!-- Preconnect для Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+		<!-- JSON-LD -->
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+		<script type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
+
+		<!-- Web App Manifest -->
+		<link rel="manifest" href="/manifest.json" />
+	</head>
+	<body class="bg-(--primary)">
+		<Navbar client:load />
+		<Hero />
+		<About />
+		<Skills />
+		<Projects client:load />
+	</body>
+</html>
