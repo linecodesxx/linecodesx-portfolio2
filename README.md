@@ -18,6 +18,7 @@ Production: [linecodesx.vercel.app](https://linecodesx.vercel.app)
 
 ## Стек
 
+- Bun 1.4.4;
 - Astro 7;
 - React 19;
 - TypeScript;
@@ -28,43 +29,44 @@ Production: [linecodesx.vercel.app](https://linecodesx.vercel.app)
 
 ## Требования
 
-- Node.js 22.12 или новее;
-- npm;
+- [Bun](https://bun.sh) 1.4.4 или новее;
 - Chromium для запуска Playwright-тестов.
 
 ## Установка
 
 ```bash
-npm install
-npx playwright install chromium
+bun install --frozen-lockfile
+bunx --bun playwright install chromium
 ```
+
+Версии зависимостей зафиксированы в `bun.lock`. Настройка `[run] bun = true` в `bunfig.toml` запускает CLI-инструменты и дочерние процессы через Bun.
 
 ## Локальная разработка
 
 Dev-сервер следует запускать в background-режиме:
 
 ```bash
-npx astro dev --background
+bun run dev
 ```
 
 Управление сервером:
 
 ```bash
-npx astro dev status
-npx astro dev logs
-npx astro dev stop
+bun run dev:status
+bun run dev:logs
+bun run dev:stop
 ```
 
 ## Команды
 
 | Команда | Назначение |
 | --- | --- |
-| `npm run build` | Собрать production-версию в `dist/` |
-| `npm run preview` | Локально открыть production-сборку |
-| `npm run test:e2e` | Запустить адаптивные и визуальные Playwright-тесты |
-| `npm run test:e2e:headed` | Запустить тесты в видимом браузере |
-| `npm run test:e2e:report` | Открыть HTML-отчёт Playwright |
-| `npx ctx7 --version` | Проверить установленную версию Context7 CLI |
+| `bun run build` | Собрать production-версию в `dist/` |
+| `bun run preview` | Локально открыть production-сборку |
+| `bun run test:e2e` | Запустить адаптивные и визуальные Playwright-тесты |
+| `bun run test:e2e:headed` | Запустить тесты в видимом браузере |
+| `bun run test:e2e:report` | Открыть HTML-отчёт Playwright |
+| `bunx --bun ctx7 --version` | Проверить установленную версию Context7 CLI |
 
 Playwright проверяет страницу в Chromium на ширинах 320, 390, 768, 1024 и 1440 пикселей. Набор покрывает отсутствие горизонтального переполнения, навигационные якоря, мобильное меню, модальную галерею и полноразмерные снимки страницы.
 
@@ -86,3 +88,4 @@ Playwright проверяет страницу в Chromium на ширинах 3
 
 - [Astro](https://docs.astro.build)
 - [Playwright](https://playwright.dev/docs/intro)
+- [Astro с Bun](https://docs.astro.build/en/recipes/bun/)

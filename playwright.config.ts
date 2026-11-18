@@ -26,7 +26,8 @@ export default defineConfig({
 	},
 	webServer: {
 		command:
-			"npx astro dev --background --host 127.0.0.1 --port 4387 && trap 'npx astro dev stop' EXIT INT TERM; while :; do sleep 30; done",
+			"bun run dev --host 127.0.0.1 --port 4387 && trap 'bun run dev:stop' EXIT && trap 'exit' INT TERM && while :; do sleep 30; done",
+		gracefulShutdown: { signal: "SIGTERM", timeout: 10_000 },
 		url: "http://127.0.0.1:4387",
 		reuseExistingServer: !process.env.CI,
 		timeout: 120_000,
