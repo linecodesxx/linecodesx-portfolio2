@@ -13,6 +13,7 @@ Production: [linecodesx.vercel.app](https://linecodesx.vercel.app)
 - синхронизированная пагинация изображений;
 - модальная галерея с клавиатурным управлением и focus trap;
 - поддержка `prefers-reduced-motion`;
+- плавная прокрутка Locomotive Scroll с нативными вложенными галереями;
 - SEO metadata, JSON-LD и sitemap;
 - визуальные и адаптивные тесты Playwright.
 
@@ -24,6 +25,7 @@ Production: [linecodesx.vercel.app](https://linecodesx.vercel.app)
 - TypeScript;
 - Tailwind CSS 4;
 - GSAP;
+- Locomotive Scroll;
 - Playwright;
 - Context7 CLI (`ctx7`).
 

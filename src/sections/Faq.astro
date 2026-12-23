@@ -1,0 +1,98 @@
+---
+const questions = [
+  { question: "Можно прийти без готового задания?", answer: "Да. Расскажите своими словами, что хотите создать и кому это нужно. Вместе определим основные функции и то, что важно для первого запуска." },
+  { question: "От чего зависят стоимость и сроки?", answer: "От объёма работы: количества страниц, сложности функций, готовности материалов и подключаемых сервисов. После обсуждения задачи согласуем стоимость и сроки проекта." },
+  { question: "Можно доработать существующий сайт?", answer: "Да. Посмотрю, как устроен проект, что требуется изменить, и предложу подходящие варианты доработки." },
+  { question: "Будет ли сайт удобным на телефоне?", answer: "Да, продумываю адаптивную вёрстку для телефонов, планшетов и компьютеров, а также скорость загрузки и базовую поисковую оптимизацию." },
+  { question: "Можно подключить запись или CRM?", answer: "Да, если ваша система предоставляет подходящий способ интеграции. Сначала проверим её возможности и согласуем, как будут передаваться заявки." },
+  { question: "Что будет после запуска?", answer: "Обсудим, как пользоваться готовым проектом и обновлять материалы. Если понадобятся новые функции или дальнейшая поддержка, согласуем их отдельно." },
+];
+---
+<section id="faq" aria-labelledby="faq-title" class="faq-section">
+  <header class="faq-header">
+    <h2 id="faq-title">Частые вопросы</h2>
+    <p>То, что полезно знать перед первым сообщением.</p>
+  </header>
+  <div class="faq-layout">
+    <fieldset class="faq-questions">
+      <legend class="sr-only">Выберите вопрос</legend>
+      {questions.map(({question},index)=>(
+        <label class="faq-choice">
+          <input type="radio" name="portfolio-faq" id={`faq-q-${index}`} value={index} checked={index===0} aria-controls={`faq-answer-${index}`} />
+          <span class="faq-question">{question}</span>
+        </label>
+      ))}
+    </fieldset>
+    <div class="faq-answers">
+      {questions.map(({question,answer},index)=>(
+        <article class="faq-answer" id={`faq-answer-${index}`} data-answer={index} aria-label={question}>
+          <h3>{question}</h3>
+          <p>{answer}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style is:inline>
+  .faq-section{margin:24px auto;padding:24px clamp(24px,4vw,64px);max-width:1520px;color:var(--surface);}
+  .faq-header{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px;}
+  .faq-header h2{font-size:clamp(42px,6.6vw,92px);font-weight:770;line-height:1;letter-spacing:-.05em;}
+  .faq-header p{font-size:clamp(16px,1.5vw,20px);color:#4d594e;max-width:330px;line-height:1.45;}
+  .faq-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:stretch;}
+  .faq-questions{min-width:0;display:grid;gap:8px;border:0;padding:0;margin:0;}
+  .faq-choice{position:relative;display:flex;align-items:center;min-height:64px;padding:12px 16px;border-radius:12px;background:#ccd0c4;cursor:pointer;transition:background .18s,color .18s;}
+  .faq-choice input{position:absolute;inset:0 auto auto 0;width:1px;height:1px;opacity:0;}
+  .faq-choice:has(input:checked){background:var(--accent);color:#243426;}
+  .faq-choice:has(input:focus-visible){outline:3px solid #536e47;outline-offset:3px;}
+  .faq-question{font-size:clamp(16px,1.7vw,22px);line-height:1.25;font-weight:720;}
+  .faq-answers{display:grid;min-width:0;background:var(--surface);color:var(--text);border-radius:20px;}
+  .faq-answer{grid-area:1/1;min-width:0;padding:clamp(24px,3.8vw,56px);visibility:hidden;opacity:0;pointer-events:none;align-self:start;transition:opacity .22s ease;}
+  .faq-answer h3{font-size:clamp(24px,3vw,42px);font-weight:750;line-height:1.15;letter-spacing:-.025em;margin:0 0 24px;}
+  .faq-answer p{font-size:clamp(18px,1.8vw,24px);line-height:1.5;color:var(--text-secondary);}
+  .faq-layout:has(#faq-q-0:checked) [data-answer="0"],
+  .faq-layout:has(#faq-q-1:checked) [data-answer="1"],
+  .faq-layout:has(#faq-q-2:checked) [data-answer="2"],
+  .faq-layout:has(#faq-q-3:checked) [data-answer="3"],
+  .faq-layout:has(#faq-q-4:checked) [data-answer="4"],
+  .faq-layout:has(#faq-q-5:checked) [data-answer="5"]{visibility:visible;opacity:1;pointer-events:auto;}
+  @media(hover:hover) and (pointer:fine){.faq-choice:not(:has(input:checked)):hover{background:#bdc8b7;}}
+  @media(max-width:850px){.faq-layout{grid-template-columns:1fr;gap:16px;}.faq-header{flex-direction:column;align-items:start;gap:12px;}.faq-answer{padding:24px;}.faq-answer h3{margin:0 0 16px;}}
+  @media(max-width:520px){.faq-section{margin:12px;padding:12px;}.faq-header{margin-bottom:20px;}.faq-header h2{font-size:clamp(36px,10vw,52px);}.faq-choice{min-height:60px;padding:10px 12px;gap:8px;}.faq-answer{padding:24px 20px;}.faq-answers{border-radius:16px;}}
+</style>
+
+<script>
+  const faq = document.getElementById("faq");
+  if (faq) {
+    const radios = Array.from(faq.querySelectorAll<HTMLInputElement>('input[name="portfolio-faq"]'));
+    const layout = faq.querySelector<HTMLElement>(".faq-layout")!;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const desktop = matchMedia("(min-width: 851px) and (hover: hover)");
+    let playing = desktop.matches && !reduced.matches;
+    let visible = false;
+    let hovered = false;
+    let focused = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    function schedule() {
+      clearTimeout(timer);
+      if (!playing || !visible || document.hidden || hovered || focused || reduced.matches) return;
+      timer = setTimeout(() => {
+        const current = radios.findIndex(item => item.checked);
+        radios[(current + 1) % radios.length].checked = true;
+        schedule();
+      }, 12000);
+    }
+    function setPlaying(next: boolean) { playing = next; schedule(); }
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, {threshold:0.25});
+    observer.observe(layout);
+    layout.addEventListener("pointerenter", event => { if(event.pointerType==="mouse"){hovered=true;schedule();} });
+    layout.addEventListener("pointerleave", () => {hovered=false;schedule();});
+    layout.addEventListener("focusin",()=>{focused=true;schedule();});
+    layout.addEventListener("focusout",event=>{focused=layout.contains(event.relatedTarget as Node);schedule();});
+    layout.addEventListener("click",event=>{if((event.target as Element).closest(".faq-choice"))setPlaying(false);});
+    radios.forEach(radio=>radio.addEventListener("change",()=>setPlaying(false)));
+    document.addEventListener("visibilitychange",schedule);
+    reduced.addEventListener("change",()=>{if(reduced.matches)setPlaying(false);});
+    desktop.addEventListener("change",()=>{if(!desktop.matches)setPlaying(false);});
+    schedule();
+  }
+</script>

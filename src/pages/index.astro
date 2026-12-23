@@ -1,23 +1,32 @@
 ---
 import "../styles/global.css";
 import Navbar from "../components/Navbar";
+
+import SmoothWheelScroll from "../components/react/SmoothWheelScroll";
+
 import About from "../sections/About.astro";
 import Hero from "../sections/Hero.astro";
 import Projects from "../sections/Projects";
+import Faq from "../sections/Faq.astro";
+import Contact from "../sections/Contact.astro";
 import Skills from "../sections/Skills.astro";
 
-const siteUrl = "https://linecodesx.vercel.app";
+const siteUrl = new URL("/", Astro.site ?? "https://linecodesx.vercel.app").href;
+const yandexVerification = import.meta.env.PUBLIC_YANDEX_VERIFICATION;
+const googleVerification = import.meta.env.PUBLIC_GOOGLE_VERIFICATION;
+const pageTitle = "Хачатур (linecodesx) — разработка сайтов и приложений";
+const pageDescription = "Хачатур, разработчик linecodesx. Создаю сайты для бизнеса, мобильные приложения и веб-сервисы. Портфолио, примеры работ и связь в Telegram.";
+const socialImage = new URL("/og-cover.png", siteUrl).href;
 
 const jsonLd = {
 	"@context": "https://schema.org",
 	"@type": "Person",
 	name: "Хачатур",
 	jobTitle: "Full-Stack разработчик",
-	 url: siteUrl,
-	worksFor: {
-		"@type": "Organization",
-		name: "linecodesx",
-	},
+	alternateName: "linecodesx",
+	url: siteUrl,
+	sameAs: ["https://github.com/linecodesxx", "https://t.me/linecodesx"],
+	knowsAbout: ["Разработка сайтов", "Мобильные приложения", "Веб-сервисы"],
 };
 
 const websiteJsonLd = {
@@ -25,11 +34,6 @@ const websiteJsonLd = {
 	"@type": "WebSite",
 	name: "linecodesx — Full-Stack разработчик",
 	url: siteUrl,
-	potentialAction: {
-		"@type": "SearchAction",
-		target: `${siteUrl}/?q={search_term_string}`,
-		"query-input": "required name=search_term_string",
-	},
 };
 ---
 
@@ -41,26 +45,31 @@ const websiteJsonLd = {
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 
-		<title>Хачатур — Full-Stack разработчик | linecodesx</title>
-		<meta name="description" content="Full-Stack разработчик Хачатур. Разработка сайтов под ключ: React, Astro, Next.js, NestJS, Node.js, Python. Портфолио проектов и услуг." />
+		<title>{pageTitle}</title>
+		<meta name="description" content={pageDescription} />
 		<meta name="robots" content="index, follow" />
+		{yandexVerification && <meta name="yandex-verification" content={yandexVerification} />}
+		{googleVerification && <meta name="google-site-verification" content={googleVerification} />}
 		<meta name="theme-color" content="#0a0a0a" />
 		<link rel="canonical" href={siteUrl} />
 
 		<!-- Open Graph -->
 		<meta property="og:type" content="website" />
-		<meta property="og:title" content="Хачатур — Full-Stack разработчик | linecodesx" />
-		<meta property="og:description" content="Full-Stack разработчик Хачатур. Разработка сайтов под ключ: React, Astro, Next.js, NestJS, Node.js, Python. Портфолио проектов и услуг." />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={pageDescription} />
 		<meta property="og:url" content={siteUrl} />
-		<meta property="og:image" content={`${siteUrl}/favicon.svg`} />
+		<meta property="og:image" content={socialImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Портфолио Хачатура: сайты и веб-сервисы для бизнеса" />
 		<meta property="og:locale" content="ru_RU" />
 		<meta property="og:site_name" content="linecodesx" />
 
 		<!-- Twitter Card -->
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content="Хачатур — Full-Stack разработчик | linecodesx" />
-		<meta name="twitter:description" content="Full-Stack разработчик Хачатур. Разработка сайтов под ключ: React, Astro, Next.js, NestJS, Node.js, Python." />
-		<meta name="twitter:image" content={`${siteUrl}/favicon.svg`} />
+		<meta name="twitter:title" content={pageTitle} />
+		<meta name="twitter:description" content={pageDescription} />
+		<meta name="twitter:image" content={socialImage} />
 
 		<!-- Preconnect для Google Fonts -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -73,11 +82,14 @@ const websiteJsonLd = {
 		<!-- Web App Manifest -->
 		<link rel="manifest" href="/manifest.json" />
 	</head>
-	<body class="bg-(--primary)">
+	<body class="bg-(--primary)" data-scroll-container>
+		<SmoothWheelScroll client:load />
 		<Navbar client:load />
 		<Hero />
 		<About />
-		<Skills />
 		<Projects client:load />
+		<Skills />
+		<Faq />
+		<Contact />
 	</body>
 </html>

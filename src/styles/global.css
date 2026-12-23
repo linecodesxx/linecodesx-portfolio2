@@ -1,22 +1,24 @@
 @import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap");
 
 @import "tailwindcss";
+@import 'locomotive-scroll/dist/locomotive-scroll.css';
 
 :root {
-	--background: #121816;
-	--surface: #1b2320;
-	--card: #232d29;
+	--background: #111512;
+	--surface: #1c211d;
+	--card: #292e29;
 
-	--primary: #b4bda5;
-	--primary-dark: #8fa16f;
+	--primary: #dedfd5;
+	--primary-dark: #c6cbbd;
 
-	--accent: #4fbf87;
+	--accent: #a9c49b;
 
-	--text: #a7a797;
-	--text-secondary: #8a9187;
+	--text: #eeeee5;
+	--text-secondary: #b9beb4;
 
-	--button-text: #3d4a34;
-	--border: #303b36;
+	--button-text: #253027;
+	--border: #3f4940;
+  scroll-behavior: smooth;
 }
 
 @theme {
@@ -54,4 +56,9 @@ section[id] {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.project-card:target {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }

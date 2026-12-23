@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Code2, Menu, X } from "lucide-react";
 
-const links = ["home", "about", "skills", "projects"];
+const links = [{ id: "projects", label: "Работы" }, { id: "about", label: "Обо мне" }, { id: "skills", label: "Технологии" }];
 
 const Navbar = () => {
 	const [isOpen, setIsOpen] = useState(false);
@@ -15,9 +15,9 @@ const Navbar = () => {
 	}, []);
 
 	return (
-		<nav className="relative m-4 rounded-full bg-(--background) p-4 text-2xl text-(--text)">
+		<nav className="relative mx-auto my-4 w-[calc(100%_-_2rem)] max-w-[1540px] rounded-2xl bg-(--background) px-5 py-3 text-base text-(--text) sm:px-7 md:my-5">
 			{/* Desktop */}
-			<div className="hidden items-center justify-center gap-8 md:flex">
+			<div className="hidden items-center justify-between gap-6 lg:flex">
 					<a href="#home" className="flex items-center gap-2 transition hover:text-(--text-secondary)">
 					<Code2 size={32} />
 					<span>linecodesx</span>
@@ -25,21 +25,21 @@ const Navbar = () => {
 
 				{links.map((link) => (
 					<a
-						key={link}
-						href={`#${link}`}
+						key={link.id}
+						href={`#${link.id}`}
 						className="transition hover:text-(--text-secondary)"
 					>
-						{link}
+						{link.label}
 					</a>
 				))}
 
-				<div className="flex gap-4 rounded-full bg-(--card) p-2">
+				<div className="flex items-center gap-2">
 						<a href="https://t.me/linecodesx" aria-label="Написать в Telegram" className="rounded-full p-1 transition hover:bg-white/10">
 							<img src="/telegram.svg" className="h-8 w-8" alt="" />
 						</a>
 						<a
 							href="https://t.me/linecodesx"
-							className="rounded-full bg-(--primary) px-4 py-1 text-(--button-text) transition hover:bg-(--primary-dark)"
+							className="rounded-xl bg-(--accent) px-4 py-2 font-bold text-(--background) transition hover:bg-(--primary-dark)"
 						>
 							Связаться
 						</a>
@@ -47,7 +47,7 @@ const Navbar = () => {
 			</div>
 
 			{/* Mobile */}
-			<div className="flex items-center justify-between md:hidden">
+			<div className="flex items-center justify-between lg:hidden">
 				<a href='/' className="flex items-center gap-2 transition hover:text-(--text-secondary)">
 					<Code2 size={32} />
 					<span>linecodesx</span>
@@ -67,16 +67,16 @@ const Navbar = () => {
 
 			{/* Mobile menu overlay */}
 			{isOpen && (
-					<div id="mobile-menu" className="absolute left-0 top-full z-50 mt-2 w-full rounded-3xl bg-(--background) p-6 shadow-xl md:hidden">
+					<div id="mobile-menu" className="absolute left-0 top-full z-50 mt-2 w-full rounded-3xl bg-(--background) p-6 shadow-xl lg:hidden">
 					<div className="flex flex-col gap-6 text-center">
 						{links.map((link) => (
 							<a
-								key={link}
-								href={`#${link}`}
+								key={link.id}
+								href={`#${link.id}`}
 								className="text-2xl transition hover:text-(--text-secondary)"
 								onClick={() => setIsOpen(false)}
 							>
-								{link}
+								{link.label}
 							</a>
 						))}
 
@@ -86,7 +86,7 @@ const Navbar = () => {
 								</a>
 								<a
 									href="https://t.me/linecodesx"
-									className="rounded-full bg-(--primary) px-6 py-3 text-xl text-(--button-text) transition hover:bg-(--primary-dark)"
+									className="rounded-xl bg-(--accent) px-6 py-3 text-lg font-bold text-(--background) transition hover:bg-(--primary-dark)"
 								>
 									Связаться
 								</a>

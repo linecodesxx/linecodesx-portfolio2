@@ -1,355 +1,118 @@
 ---
-import {
-	_React,
-	AstroIcon,
-	Nestjs,
-	NextjsIcon,
-	Sass,
-	TailwindIcon,
-	TypescriptIcon,
-} from "@dev.icons/react";
-
-const technologies = [
-	{ name: "React", Icon: _React },
-	{ name: "Astro", Icon: AstroIcon },
-	{ name: "Next.js", Icon: NextjsIcon },
-	{ name: "NestJS", Icon: Nestjs },
-	{ name: "TypeScript", Icon: TypescriptIcon },
-	{ name: "Tailwind", Icon: TailwindIcon },
-	{ name: "SCSS", Icon: Sass },
+import { projectForTechnology } from "../data/projects";
+import { _React, AstroIcon, Nestjs, NextjsIcon, Sass, TailwindIcon, TypescriptIcon } from "@dev.icons/react";
+const orbitTech = [
+  {name:"React",Icon:_React},{name:"Astro",Icon:AstroIcon},{name:"Next.js",Icon:NextjsIcon},
+  {name:"NestJS",Icon:Nestjs},{name:"TypeScript",Icon:TypescriptIcon},{name:"Tailwind",Icon:TailwindIcon},{name:"SCSS",Icon:Sass}
 ];
 
-const radius = 220;
+const groups = [
+  { title: "Frontend", description: "Интерфейсы и веб-сайты", items: ["React", "Astro", "Next.js", "TypeScript", "Tailwind CSS", "SCSS", "Sanity", "Radix UI", "GSAP"] },
+  { title: "Backend", description: "API и серверная логика", items: ["NestJS", "Go", "Express.js", "FastAPI", "Python", "Rust"] },
+  { title: "Базы данных", description: "Хранение и работа с данными", items: ["PostgreSQL", "SQLite", "SQLAlchemy"] },
+  { title: "Mobile", description: "Нативные и кроссплатформенные приложения", items: ["Flutter", "Swift", "SwiftUI", "iOS", "MapKit", "Kotlin", "Jetpack Compose"] },
+  { title: "Инструменты", description: "Сборка, развёртывание и разработка", items: ["Docker", "Git", "GitHub Actions", "AI Agents"] },
+];
 ---
-
-<section id="skills" class="m-4 rounded-3xl p-4 md:m-6 md:p-6">
-
-    <div class="mb-10 md:mb-15">
-        <h2 class="text-(--surface) font-bold text-5xl leading-none md:text-7xl lg:text-9xl">
-            Скиллы
-        </h2>
+<section id="skills" aria-labelledby="skills-heading" class="skills-section">
+  <header class="skills-header">
+    <h2 id="skills-heading">Технологии</h2>
+    <p>Инструменты подбираю под задачу, а не наоборот.</p>
+  </header>
+  <div class="skills-layout">
+  <div class="skills-grid">
+    {groups.map((group) => (
+      <article class="skill-group">
+        <h3>{group.title}</h3>
+        <p>{group.description}</p>
+        <ul aria-label={group.title}>
+          {group.items.map(item => {
+            const project = projectForTechnology(item);
+            return <li>{project
+              ? <a href={`#project-${project.id}`} title={`${item}: ${project.name}`} class="skill-tag skill-link">{item}</a>
+              : <span class="skill-tag">{item}</span>
+            }</li>;
+          })}
+        </ul>
+      </article>
+    ))}
+  </div>
+  <div class="orbit-wrap">
+    <div class="orbit-stage" data-skill-orbit aria-label="Интерактивная орбита технологий">
+      <img class="orbit-center" src="/about/think_memoji.jpg" alt="" width="420" height="420" loading="lazy" decoding="async" />
+      <div class="orbit-ring">
+        {orbitTech.map((tech,i) => {
+          const Icon=tech.Icon;
+          const project=projectForTechnology(tech.name);
+          const Tag=project?"a":"span";
+          return <div class="orbit-position" style={`--angle:${i*360/orbitTech.length}deg`}>
+            <div class="orbit-counter">
+              <Tag class="orbit-tech" href={project?`#project-${project.id}`:undefined} aria-label={tech.name}>
+                <Icon /><span class="orbit-label">{tech.name}</span>
+              </Tag>
+            </div>
+          </div>;
+        })}
+      </div>
     </div>
-
-
-    <div class="grid items-center gap-10 lg:grid-cols-2">
-
-
-        <!-- Левая часть -->
-        <div class="space-y-6">
-
-
-            <div
-                class="
-                rounded-3xl
-                bg-(--card)
-                p-6
-                shadow-xl
-                "
-            >
-                <h3 class="text-3xl font-bold text-(--text)">
-                    Frontend
-                </h3>
-
-                <p class="mt-3 text-(--text)">
-                    Создаю современные интерфейсы
-                    с адаптивным дизайном и плавными анимациями.
-                </p>
-
-                <div class="mt-5 flex flex-wrap gap-2">
-
-                    {
-                        [
-                            "React",
-                            "Astro",
-                            "Next.js",
-                            "TypeScript"
-                        ].map(item => (
-                            <span
-                                class="
-                                rounded-full
-                                bg-(--text-secondary)
-                                px-4
-                                py-2
-                                text-sm
-                                "
-                            >
-                                {item}
-                            </span>
-                        ))
-                    }
-
-                </div>
-
-            </div>
-
-
-
-            <div
-                class="
-                rounded-3xl
-                bg-(--card)
-                p-6
-                shadow-xl
-                "
-            >
-                <h3 class="text-3xl font-bold text-(--text)">
-                    Backend
-                </h3>
-
-                <p class="mt-3 text-(--text)">
-                    Разрабатываю API, серверную логику
-                    и архитектуру приложений.
-                </p>
-
-                <div class="mt-5 flex flex-wrap gap-2">
-
-                    {
-                        [
-                            "NestJS",
-                            "PostgreSQL",
-                            "Docker"
-                        ].map(item => (
-                            <span
-                                class="
-                                rounded-full
-                                bg-(--text-secondary)
-                                px-4
-                                py-2
-                                text-sm
-                                "
-                            >
-                                {item}
-                            </span>
-                        ))
-                    }
-
-                </div>
-
-            </div>
-
-
-
-            <div
-                class="
-                rounded-3xl
-                bg-(--card)
-                p-6
-                shadow-xl
-                "
-            >
-
-                <h3 class="text-3xl font-bold text-(--text)">
-                    Mobile & AI
-                </h3>
-
-                <p class="mt-3 text-(--text)">
-                    Изучаю мобильную разработку
-                    и создание AI-систем.
-                </p>
-
-
-                <div class="mt-5 flex flex-wrap gap-2">
-
-                    <span
-                        class="
-                        rounded-full
-                        bg-(--text-secondary)
-                        px-4
-                        py-2
-                        text-sm
-                        "
-                    >
-                        Flutter
-                    </span>
-
-
-                    <span
-                        class="
-                        rounded-full
-                        bg-(--text-secondary)
-                        px-4
-                        py-2
-                        text-sm
-                        "
-                    >
-                        AI Agents
-                    </span>
-
-
-                </div>
-
-            </div>
-
-
-        </div>
-
-
-
-        <!-- Правая часть -->
-        <div class="hidden justify-center overflow-hidden lg:flex">
-
-
-            <div class="relative h-175 w-175">
-
-
-                <!-- Центр -->
-                <div
-                    class="
-                    absolute
-                    left-1/2
-                    top-1/2
-                    z-20
-                    flex
-                    h-64
-                    w-64
-                    -translate-x-1/2
-                    -translate-y-1/2
-                    items-center
-                    justify-center
-                    rounded-full
-                    bg-(--card)
-                    shadow-2xl
-                    "
-                >
-
-                    <img
-                        src="/about/think_memoji.jpg"
-                        class="rounded-full"
-                        alt="Хачатур — Full-Stack разработчик"
-                    />
-
-                </div>
-
-
-
-                <!-- Орбита -->
-                <div
-                    class="
-                    orbit
-                    absolute
-                    inset-0
-                    "
-                >
-
-                {
-                    technologies.map((tech,index)=>{
-
-                        const angle =
-                            (360 / technologies.length) * index;
-
-                        const Icon = tech.Icon;
-
-
-                        return (
-
-                            <div
-                                class="absolute left-1/2 top-1/2"
-                                style={`
-                                    transform:
-                                    rotate(${angle}deg)
-                                    translate(${radius}px)
-                                    rotate(-${angle}deg);
-                                `}
-                            >
-
-                                <button
-									type="button"
-									aria-label={tech.name}
-                                    class="
-                                    tech
-                                    group
-                                    flex
-                                    h-32
-                                    w-32
-                                    -translate-x-1/2
-                                    -translate-y-1/2
-                                    items-center
-                                    justify-center
-                                    rounded-full
-                                    bg-(--card)
-                                    shadow-xl
-                                    transition-all
-                                    duration-300
-                                    hover:scale-125
-                                    "
-                                >
-
-                                    <Icon className="h-16 w-16"/>
-
-
-                                    <span
-                                        class="
-                                        absolute
-                                        top-full
-                                        mt-4
-                                        opacity-0
-                                        transition
-									group-focus-visible:opacity-100
-									group-hover:opacity-100
-                                        text-(--surface)
-                                        "
-                                    >
-                                        {tech.name}
-                                    </span>
-
-                                </button>
-
-                            </div>
-
-                        )
-                    })
-                }
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-    </div>
-
+  </div>
+  </div>
 </section>
-
-
 <style>
-@keyframes orbit {
-
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-
-}
-
-
-.orbit {
-    animation: orbit 20s linear infinite;
-}
-
-
-.tech {
-    animation: orbit 20s linear infinite reverse;
-}
-
-
-.orbit:hover,
-.orbit:hover .tech,
-.orbit:focus-within,
-.orbit:focus-within .tech {
-    animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.orbit,
-	.tech {
-		animation: none;
-	}
-}
-
+  .skills-section{margin:24px auto;padding:24px clamp(24px,4vw,64px);max-width:1520px;color:var(--surface);}
+  .skills-header{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px;}
+  .skills-header h2{font-size:clamp(42px,7vw,100px);font-weight:770;line-height:1;letter-spacing:-.05em;}
+  .skills-header p{font-size:clamp(16px,1.5vw,20px);color:#4d594e;max-width:330px;line-height:1.45;}
+   .skills-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);align-items:center;gap:clamp(24px,4vw,60px);}
+  .skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start;}
+  .orbit-wrap{display:flex;justify-content:center;align-items:center;min-width:0;container-type:inline-size;}
+  .orbit-stage{position:relative;width:min(100%,480px);aspect-ratio:1;--orbit-radius:min(162px,35cqw);--bubble:min(84px,18cqw);}
+  .orbit-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(172px,36cqw);height:auto;aspect-ratio:1;border-radius:50%;border:5px solid #aeb9a8;object-fit:cover;}
+  .orbit-ring{position:absolute;inset:0;animation:orbit-turn 32s linear infinite;animation-play-state:paused;}
+  .orbit-position{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--angle)) translateX(var(--orbit-radius)) rotate(calc(-1 * var(--angle)));}
+  .orbit-counter{position:absolute;left:calc(-1 * var(--bubble)/2);top:calc(-1 * var(--bubble)/2);width:var(--bubble);height:var(--bubble);animation:orbit-turn 32s linear infinite reverse;animation-play-state:paused;}
+  .orbit-tech{position:relative;display:grid;place-items:center;width:100%;height:100%;background:#29312b;border:1px solid #536054;border-radius:50%;transition:transform .2s,background .2s;}
+  .orbit-tech :global(svg){width:56%;height:56%;}
+  .orbit-label{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;opacity:0;color:#eeeee5;background:#1c211d;border-radius:6px;padding:4px 8px;font-size:12px;pointer-events:none;transition:opacity .15s;}
+  .orbit-stage.is-visible:not(:hover):not(:focus-within) .orbit-ring,.orbit-stage.is-visible:not(:hover):not(:focus-within) .orbit-counter{animation-play-state:running;}
+  .orbit-tech:hover,.orbit-tech:focus-visible{transform:scale(1.07);background:#39443b;}
+  .orbit-tech:hover .orbit-label,.orbit-tech:focus-visible .orbit-label{opacity:1;}
+  .orbit-position:hover,.orbit-position:focus-within{z-index:2;}
+  @keyframes orbit-turn{to{transform:rotate(360deg);}}
+  @media(prefers-reduced-motion:reduce){.orbit-ring,.orbit-counter{animation:none!important;}}
+  @media(max-width:1000px){.skills-layout{grid-template-columns:1fr;}.orbit-wrap{display:none;}}
+  .skill-group{min-width:0;}
+  .skill-group:last-child{grid-column:1/-1;text-align:center;}
+  .skill-group:last-child ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+  .skill-group:last-child .skill-tag{display:flex;width:100%;height:100%;justify-content:center;text-align:center;}
+  @media(max-width:520px){.skill-group:last-child{text-align:left;}.skill-group:last-child ul{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .skill-group h3{font-size:clamp(24px,2.4vw,36px);font-weight:750;line-height:1.15;}
+  .skill-group p{margin:8px 0 16px;font-size:16px;line-height:1.45;color:#4d594e;}
+  .skill-group ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0;}
+  .skill-tag{min-height:36px;display:inline-flex;gap:6px;align-items:center;padding:7px 12px;font-size:14px;font-weight:650;line-height:1.25;color:#253027;background:#c9d0c3;border-radius:8px;}
+  .skill-link{background:#a9c49b;transition:background .18s,color .18s;text-decoration:none;}
+  .skill-link span{font-size:12px;}
+  @media(hover:hover) and (pointer:fine){.skill-link:hover{background:#506a47;color:#f1f3eb;}}
+  @media(max-width:900px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;}.skills-header{align-items:flex-start;flex-direction:column;gap:12px;}}
+  @media(max-width:520px){.skills-section{margin:12px;padding:12px;}.skills-header{margin-bottom:24px;}.skills-header h2{font-size:clamp(37px,11vw,56px);}.skills-grid{grid-template-columns:1fr;gap:24px;}.skill-group p{margin-bottom:12px;}.skill-tag{font-size:14px;min-height:36px;}}
 </style>
+<script>
+  import gsap from "gsap";
+  import ScrollTrigger from "gsap/ScrollTrigger";
+  gsap.registerPlugin(ScrollTrigger);
+  const section = document.getElementById("skills");
+  if(section){
+    const orbit=section.querySelector<HTMLElement>("[data-skill-orbit]");
+    const mm = gsap.matchMedia();
+    if(orbit) mm.add("(min-width: 1001px) and (prefers-reduced-motion: no-preference)",()=>{
+      const observer=new IntersectionObserver(([entry])=>orbit.classList.toggle("is-visible",entry.isIntersecting&&!document.hidden),{threshold:.15});
+      const onVisibility=()=>{if(document.hidden)orbit.classList.remove("is-visible");else{observer.unobserve(orbit);observer.observe(orbit);}};
+      observer.observe(orbit);document.addEventListener("visibilitychange",onVisibility);
+      return ()=>{observer.disconnect();document.removeEventListener("visibilitychange",onVisibility);orbit.classList.remove("is-visible");};
+    });
+    mm.add("(min-width: 901px) and (pointer: fine) and (prefers-reduced-motion: no-preference)",()=>{
+      const groups=section.querySelectorAll(".skill-group");
+      gsap.from(groups,{y:14,opacity:0,duration:0.45,stagger:0.075,ease:"power2.out",scrollTrigger:{trigger:section.querySelector(".skills-grid"),start:"top 90%",once:true},clearProps:"transform,opacity"});
+    });
+  }
+</script>

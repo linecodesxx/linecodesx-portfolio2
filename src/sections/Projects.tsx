@@ -2,55 +2,10 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import ProjectCard from "../components/ProjectCard";
+import { projects } from "../data/projects";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const projects = [
-	{
-		id: 0,
-		name: "Портфолио сторисмейкера anievayy",
-		description: "Стильное легковесное портфолио с разными видами работ сортироваными в виде папок. Подключена CRM-система Sanity",
-		imgs: [
-			"/projects/project-3.1.png",
-			"/projects/project-3.2.png",
-			"/projects/project-3.3.png",
-			"/projects/project-3.4.png",
-			"/projects/project-3.5.png",
-			"/projects/project-3.6.png",
-			"/projects/project-3.7.png",
-		],
-		link: 'https://anievayy.vercel.app',
-		stack: ['Astro', 'React', 'TailwindCSS', 'RadixUI', 'Sanity'],
-		type: 'Frontend',
-	},
-	{
-		id:1,
-		name: "Веб приложение для брони Chubook",
-		description: "Веб система бронирования и администрирования залов в храме. Присылает уведомления и бесшовное обновление заявок. Работает как мобильное приложение. Fullstack разработка в команде с ИИ",
-		imgs: [
-			"/projects/project-4.1.png",
-			"/projects/project-4.2.png",
-			"/projects/project-4.3.png",
-			"/projects/project-4.4.png",
-		],
-		link: 'https://chubook.ru',
-		stack: ['React', "Expressjs", 'SQLite'],
-		type: "Fullstack"
-
-	},
-	{
-		id:2,
-		name: "Интернет магазин",
-		description: "Реализация интернет магазина на NextJS, FastAPI, SQLAlchemy",
-		imgs: [
-			"/projects/project-1.1.png",
-			"/projects/project-1.2.png",
-		],
-		link:"...",
-		stack: ["React", "NextJS", "FastAPI", "SQLAlchemy", "Python"],
-		type:"Fullstack",
-	},
-];
 
 const Projects = () => {
 	const ballRef = useRef<HTMLDivElement>(null);
@@ -63,19 +18,34 @@ const Projects = () => {
 		const sidebar = sidebarRef.current;
 		const section = sectionRef.current;
 		const sticky = stickyRef.current;
-		const cards = gsap.utils.toArray<HTMLElement>(".project-card");
+		const cards = gsap.utils.toArray<HTMLElement>(".project-card", section);
 
 		if (!ball || !cards.length || !sidebar || !section || !sticky) return;
 
 		const mm = gsap.matchMedia();
+		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 		mm.add("(min-width: 1024px)", () => {
 			const ctx = gsap.context(() => {
+				const labels = sidebar.querySelectorAll<HTMLElement>("[data-project-label]");
+				const moveBall = (index: number) => {
+					const label = labels[index];
+					if (!label) return;
+					gsap.to(ball, {
+						y: label.offsetTop,
+						duration: reduceMotion ? 0 : 0.4,
+						overwrite: true,
+					});
+
+				};
 				ScrollTrigger.create({
-					trigger: section,
-					start: "top top",
-					end: "bottom bottom",
+					trigger: sticky,
+					start: "top 24px",
+					endTrigger: cards[cards.length - 1],
+					end: () => `bottom ${sticky.offsetHeight + 24}px`,
+					invalidateOnRefresh: true,
 					pin: sticky,
+					pinSpacing: false,
 				});
 
 				cards.forEach((card, index) => {
@@ -84,16 +54,10 @@ const Projects = () => {
 						start: "top center",
 						end: "bottom center",
 						onEnter: () => {
-							gsap.to(ball, {
-								y: index * 120,
-								duration: 0.4,
-							});
+							moveBall(index);
 						},
 						onEnterBack: () => {
-							gsap.to(ball, {
-								y: index * 120,
-								duration: 0.4,
-							});
+							moveBall(index);
 						},
 					});
 				});
@@ -120,24 +84,25 @@ const Projects = () => {
 
 				<div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
 				{/* Desktop sidebar + h1 (pinned) */}
-				<div ref={stickyRef} className="hidden lg:block">
-					<h2 className="mb-20 text-9xl font-bold text-(--surface)">
+				<div ref={stickyRef} className="hidden lg:block lg:self-start">
+					<h2 className="mb-[clamp(1rem,4vh,2.5rem)] text-[clamp(2.5rem,5vw,5rem)] font-bold leading-tight text-(--surface)">
 						Проекты
 					</h2>
 
 					<aside ref={sidebarRef} className="relative">
-						<div className="absolute left-4 top-0 h-full w-[2px] bg-(--surface)" />
+						<div className="absolute left-3 top-0 h-full w-[2px] bg-(--surface)" />
 
 						<div
 							ref={ballRef}
-							className="absolute left-0 top-0 h-8 w-8 rounded-full bg-(--surface)"
+							className="absolute left-0 top-0 h-6 w-6 rounded-full bg-(--surface)"
 						/>
 
-						<div className="space-y-20">
+						<div className="flex flex-col gap-[clamp(0.5rem,2.2vh,1.5rem)]">
 							{projects.map((project) => (
 								<div
 									key={project.name}
-									className="pl-14 text-3xl text-(--surface)"
+									data-project-label
+									className="min-w-0 break-words pl-10 text-[clamp(1rem,1.65vw,1.5rem)] leading-snug text-(--surface)"
 								>
 									{project.name}
 								</div>
@@ -146,9 +111,9 @@ const Projects = () => {
 					</aside>
 				</div>
 
-					<main className="min-w-0">
+					<main className="min-w-0 [&>.project-card:last-of-type]:mb-0">
 					{projects.map((project) => (
-						<ProjectCard key={project.id} id={project.id} name={project.name} description={project.description} imgs={project.imgs} link={project.link} stack={project.stack} type={project.type}/>
+						<ProjectCard key={project.id} id={project.id} name={project.name} description={project.description} imgs={project.imgs} link={project.link} type={project.type} linkLabel={project.linkLabel}/>
 					))}
 				</main>
 			</div>

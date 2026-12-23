@@ -59,6 +59,7 @@ const Modal = ({ images, currentIndex, onClose, onIndexChange }: ModalProps) => 
 				role="dialog"
 				aria-modal="true"
 				aria-label={`Галерея проекта, изображение ${currentIndex + 1} из ${images.length}`}
+				data-lenis-prevent
 				className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm"
 				onClick={onClose}
 				onKeyDown={keepFocusInside}

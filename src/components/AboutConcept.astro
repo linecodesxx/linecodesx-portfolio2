@@ -1,0 +1,75 @@
+---
+interface Props { sectionId?: string; photoSrc?: string; }
+const { sectionId = "about-concept", photoSrc } = Astro.props;
+---
+<section id={sectionId} class="about-concept" data-about-concept aria-labelledby={sectionId + "-heading"}>
+  <header class="concept-header">
+    <h2 id={sectionId + "-heading"} data-reveal>Обо мне</h2>
+  </header>
+  <div class="concept-grid">
+    <div class="concept-lead">
+      <p class="lead"><span data-reveal>Мне нравится</span> <span data-reveal>создавать <em>работающие</em></span> <span data-reveal><em>продукты.</em></span></p>
+    </div>
+    <div class="concept-copy">
+      <p data-reveal>Я Хачатур, разработчик сайтов, приложений и веб-сервисов. Работаю над интерфейсами и тем, что находится за ними: логикой, данными и интеграциями.</p>
+      <p data-reveal>При разработке сначала разбираюсь, что должно быть удобно человеку и полезно бизнесу. Затем выбираю техническое решение.</p>
+    {photoSrc && <img class="about-photo" src={photoSrc} alt="Хачатур, разработчик linecodesx" width="640" height="480" loading="lazy" decoding="async" />}
+    </div>
+  </div>
+  <div class="concept-foot">
+    <article data-reveal><h3>Сайты</h3><p>Услуги, портфолио, заявки и бронирование.</p></article>
+    <article data-reveal><h3>Приложения</h3><p>Удобные мобильные приложения для повседневных задач.</p></article>
+    <article data-reveal><h3>Веб-сервисы</h3><p>Онлайн-инструменты, личные кабинеты и автоматизация процессов.</p></article>
+  </div>
+</section>
+<style>
+  .about-concept{margin:24px auto;padding:24px clamp(24px,4vw,64px);max-width:1520px;color:var(--surface);font-family:var(--font-sans),sans-serif;}
+  .concept-header{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-bottom:8px;}
+  .concept-header h2{font-size:clamp(48px,8.5vw,132px);font-weight:770;line-height:.98;letter-spacing:-.055em;}
+  .identity{display:flex;gap:16px;align-items:center;font-size:clamp(15px,1.35vw,20px);font-weight:650;}
+  .identity a{color:#486044;text-decoration:underline;text-underline-offset:4px;}
+  .concept-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;gap:clamp(28px,4.2vw,68px);padding:clamp(24px,3vw,44px) 0;}
+  .lead{font-size:clamp(37px,4.6vw,72px);line-height:1.04;letter-spacing:-.045em;font-weight:720;max-width:780px;text-wrap:balance;}
+  .lead>span{display:block;}
+  .lead em{font-style:normal;color:#4f6b48;}
+  .concept-copy{padding-top:4px;}
+  .concept-copy p{font-size:clamp(19px,2.1vw,30px);line-height:1.45;max-width:650px;}
+  .concept-copy p+p{color:#48534a;margin-top:24px;}
+  .concept-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:32px;align-items:center;}
+  .concept-links a{font-weight:700;font-size:17px;text-decoration:underline;text-underline-offset:4px;}
+  .concept-links a:last-child{background:var(--accent);color:var(--button-text);padding:12px 18px;border-radius:9px;text-decoration:none;transition:background .2s;}
+  .concept-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:8px;}
+  .concept-foot article{min-width:0;}
+  .concept-foot h3{font-size:clamp(20px,2vw,28px);font-weight:750;margin:0 0 8px;line-height:1.17;}
+  .concept-foot p{font-size:clamp(16px,1.4vw,20px);line-height:1.45;color:#48534a;max-width:330px;}
+  .concept-foot a{color:#354d32;font-weight:750;text-decoration:underline;text-underline-offset:3px;}
+  .about-photo{width:100%;height:auto;max-height:300px;object-fit:cover;border-radius:12px;margin-top:20px;}
+  @media(hover:hover) and (pointer:fine){.concept-links a:last-child:hover{background:#b8d0ac;}.concept-foot a:hover,.identity a:hover{color:#243b24;}}
+  @media(max-width:850px){.concept-grid{grid-template-columns:1fr;gap:24px;}.concept-copy{padding-top:0;}.concept-foot{gap:20px;}}
+  @media(max-width:520px){.about-concept{margin:12px;padding:12px;}.concept-header{align-items:center;gap:12px;padding-bottom:4px;}.concept-header h2{font-size:clamp(38px,11vw,56px);}.identity{flex-direction:column;align-items:end;gap:2px;font-size:13px;}.concept-grid{padding:24px 0;}.lead{font-size:clamp(34px,9vw,46px);}.concept-copy p{font-size:18px;}.concept-copy p+p{margin-top:16px;}.concept-links{margin-top:20px;}.concept-foot{grid-template-columns:1fr;gap:16px;padding-top:8px;}.concept-foot article{padding-bottom:4px;}}
+</style>
+<script>
+  import gsap from "gsap";
+  import ScrollTrigger from "gsap/ScrollTrigger";
+  gsap.registerPlugin(ScrollTrigger);
+  const mm = gsap.matchMedia();
+  mm.add("(min-width: 851px) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
+    const sections = document.querySelectorAll<HTMLElement>("[data-about-concept]");
+    sections.forEach(section => {
+      const groups = [
+        section.querySelector(".concept-header"),
+        section.querySelector(".concept-grid"),
+        section.querySelector(".concept-foot"),
+      ];
+      groups.forEach(group => {
+        if(!group) return;
+        const blocks = group.querySelectorAll<HTMLElement>("[data-reveal]");
+        gsap.from(blocks, {
+          y: 18, opacity: 0, duration: 0.54, stagger: 0.085, ease: "power2.out",
+          scrollTrigger: { trigger: group, start: "top 88%", once: true },
+          clearProps: "transform,opacity",
+        });
+      });
+    });
+  });
+</script>

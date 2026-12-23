@@ -1,51 +1,201 @@
 ---
-import CodeCard from "../components/react/CodeCard";
+import TelegramMark from "../components/TelegramMark.astro";
 ---
-
-<section id="home">
-    <div class="bg-(--surface) m-4 rounded-3xl p-4 md:m-6 md:p-6">
-
-        <!-- Заголовок -->
-        <div class="mb-6 md:mb-10">
-            <h1 class="text-(--text) text-[clamp(2.5rem,12vw,8rem)] font-bold leading-[0.95]">
-                Разработка <span class="text-(--text) font-bold leading-none"> сайтов </span>
+<section id="home" aria-labelledby="hero-title">
+    <div class="hero-layout">
+        <div class="hero-copy">
+            <h1 id="hero-title">
+                <span class="sr-only">Разработка сайтов, приложений и сервисов</span>
+                <span aria-hidden="true" class="hero-title-main">Разработка</span>
+                <span aria-hidden="true" class="hero-rotator">
+                    <span class="hero-rotator-track">
+                        <span>сайтов</span>
+                        <span class="rotator-apps">приложений</span>
+                        <span class="rotator-services">сервисов</span>
+                        <span>сайтов</span>
+                    </span>
+                </span>
             </h1>
-
-            <p class="text-(--text) text-[clamp(2.5rem,12vw,8rem)] font-bold leading-[0.95]">
-                под <span class="text-(--accent)">ключ</span>
-            </p>
-
-			<a
-				href="#projects"
-				class="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-(--accent) px-6 py-3 text-lg font-bold text-(--background) shadow-lg transition hover:scale-[1.02] hover:bg-(--primary-dark) md:mt-8 md:px-8 md:text-xl"
-			>
-				Смотреть проекты <span aria-hidden="true" class="ml-2">↓</span>
-			</a>
-        </div>
-
-        <!-- Основной контент -->
-        <div class="flex items-center justify-between">
-
-            <!-- Левая часть -->
-            <div class="mx-auto flex w-full max-w-6xl flex-col items-center gap-10 lg:flex-row lg:items-start lg:justify-center lg:gap-20">
-				<div class="flex w-full min-w-0 flex-col items-center lg:w-auto">
-                    <img
-                        src="/memoji.png"
-                        class="mb-2 w-40 rounded-2xl border bg-(--card) p-4 shadow-[0_20px_80px_rgba(0,0,0,.45)] md:w-60 md:p-6 lg:w-80"
-                        alt="Хачатур — Full-Stack разработчик"
-                    />
-
-                    <span class="text-lg font-bold text-(--text) md:text-2xl">⬑ это кстати я</span>
-                </div>
-
-                <div class="flex flex-col items-center">
-                    <CodeCard />
-
-                    <span class="mt-3 max-w-lg text-center text-lg font-bold text-(--text) md:text-2xl">⬑ это обо мне (<a href="#about" class="font-bold text-(--accent) underline">подробнее тут</a>)</span>
-                </div>
+            <p class="hero-description">Создаю сайты и приложения, которые помогают бизнесу показать услуги, принимать заявки и работать с клиентами онлайн.</p>
+            <div class="hero-actions">
+                <a href="https://t.me/linecodesx" class="hero-cta"><TelegramMark /> Написать в Telegram</a>
+                <a href="#projects" class="hero-secondary">Смотреть работы</a>
             </div>
-
         </div>
 
+        <div class="hero-art">
+            <div class="hero-stack" data-hero-parallax>
+                <figure class="polaroid polaroid-back" aria-hidden="true">
+                    <img src="/about/idea_memoji.jpg" width="420" height="420" alt="" />
+                    <figcaption>В поиске идей</figcaption>
+                </figure>
+                <figure class="polaroid polaroid-front">
+                    <div class="polaroid-image"><img src="/memoji.png" width="420" height="420" alt="Мемодзи Хачатура за ноутбуком" fetchpriority="high" /></div>
+                    <figcaption><span>Пора писать код</span><span class="polaroid-mark" aria-hidden="true">✦</span></figcaption>
+                </figure>
+            </div>
+            <a class="hero-secondary hero-about" href="#about">Обо мне</a>
+        </div>
     </div>
 </section>
+
+<script>
+    import gsap from "gsap";
+
+    const mm = gsap.matchMedia();
+
+    mm.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
+        const stack = document.querySelector<HTMLElement>("[data-hero-parallax]");
+        if (!stack) return;
+        const back = stack.querySelector<HTMLElement>(".polaroid-back");
+        const front = stack.querySelector<HTMLElement>(".polaroid-front");
+        if (!back || !front) return;
+
+        const createMotion = (card: HTMLElement) => {
+            const rotation = Number(gsap.getProperty(card, "rotation")) || 0;
+            const options = { duration: 0.6, ease: "power3.out" };
+            const x = gsap.quickTo(card, "x", options);
+            const y = gsap.quickTo(card, "y", options);
+            const rotate = gsap.quickTo(card, "rotation", options);
+            const scaleX = gsap.quickTo(card, "scaleX", options);
+            const scaleY = gsap.quickTo(card, "scaleY", options);
+            return {
+                move(dx: number, dy: number, tilt: number, zoom: number) {
+                    x(dx);
+                    y(dy);
+                    rotate(rotation + tilt);
+                    scaleX(zoom);
+                    scaleY(zoom);
+                },
+                reset() {
+                    x(0);
+                    y(0);
+                    rotate(rotation);
+                    scaleX(1);
+                    scaleY(1);
+                },
+            };
+        };
+
+        const backMotion = createMotion(back);
+        const frontMotion = createMotion(front);
+        let active: "back" | "front" = "front";
+        let resetLayer: gsap.core.Tween | undefined;
+
+        const move = (event: PointerEvent) => {
+            if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+            const rect = stack.getBoundingClientRect();
+            const px = gsap.utils.clamp(-1, 1, ((event.clientX - rect.left) / rect.width - 0.5) * 2);
+            const py = gsap.utils.clamp(-1, 1, ((event.clientY - rect.top) / rect.height - 0.5) * 2);
+            resetLayer?.kill();
+            const target = event.target instanceof Element ? event.target.closest(".polaroid") : null;
+            if (target === back) active = "back";
+            else if (target === front) active = "front";
+            stack.dataset.activeCard = active;
+
+            // Slide the physical cards apart without changing their stacking order.
+            if (active === "back") {
+                const spread = rect.width * 0.205;
+                backMotion.move(-spread + px * 4, -10 + py * 3, 9 + px * .7, .81);
+                frontMotion.move(spread + px * 4, 3 + py * 3, -3 + px * .7, .81);
+            } else {
+                backMotion.move(px * 7, -7 + py * 4, px * 1.5, 1);
+                frontMotion.move(px * 12, -22 + py * 7, px * 2.5, 1.035);
+            }
+        };
+
+        const reset = () => {
+            backMotion.reset();
+            frontMotion.reset();
+            resetLayer?.kill();
+            resetLayer = gsap.delayedCall(0.5, () => {
+                active = "front";
+                delete stack.dataset.activeCard;
+            });
+        };
+
+        stack.addEventListener("pointerenter", move);
+        stack.addEventListener("pointermove", move);
+        stack.addEventListener("pointerleave", reset);
+        stack.addEventListener("pointercancel", reset);
+
+        return () => {
+            resetLayer?.kill();
+            delete stack.dataset.activeCard;
+            stack.removeEventListener("pointerenter", move);
+            stack.removeEventListener("pointermove", move);
+            stack.removeEventListener("pointerleave", reset);
+            stack.removeEventListener("pointercancel", reset);
+        };
+    });
+</script>
+
+<style>
+    .hero-layout {
+        display: grid;
+        gap: clamp(2.5rem, 5vw, 5rem);
+        align-items: center;
+        max-width: 1540px;
+        margin: 0 auto;
+        padding: clamp(1.5rem, 5vw, 5rem);
+        min-height: clamp(30rem, 62vh, 43rem);
+        border-radius: 2rem;
+        background: var(--surface);
+        color: var(--text);
+    }
+    #home { padding-inline: clamp(1rem, 2.2vw, 2rem); }
+    .hero-copy { min-width: 0; container-type: inline-size; }
+    h1 {
+        display: block;
+        margin: 0;
+        font-size: clamp(2rem, 13cqw, 7.5rem);
+        letter-spacing: -.055em;
+        font-weight: 850;
+        line-height: 1.07;
+    }
+    .hero-title-main { display: block; }
+    .hero-rotator { display: block; height: 1.13em; overflow: hidden; color: var(--accent); padding-bottom: .025em; }
+    .hero-rotator-track { display: block; animation: hero-rotate 12s cubic-bezier(.65,0,.35,1) infinite; }
+    .hero-rotator-track > span { display: block; height: 1.13em; line-height: 1.13; white-space: nowrap; }
+    .rotator-apps { color: #b6c8d8; }
+    .rotator-services { color: #d3b99a; }
+    @keyframes hero-rotate {
+        0%, 25% { transform: translateY(0); }
+        33%, 58% { transform: translateY(-25%); }
+        66%, 91% { transform: translateY(-50%); }
+        100% { transform: translateY(-75%); }
+    }
+    .hero-description { max-width: 35rem; margin-top: 1.4rem; font-size: clamp(1rem, 3.2cqw, 1.35rem); line-height: 1.6; color: var(--text-secondary); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 2rem; }
+    .hero-cta, .hero-secondary { display: inline-flex; min-height: 3.25rem; align-items: center; justify-content: center; gap: .75rem; padding: .8rem 1.3rem; text-decoration: none; font-weight: 750; line-height: 1.2; border-radius: .85rem; transition: background .2s, color .2s; }
+    .hero-cta { background: var(--accent); color: var(--background); }
+    .hero-cta:hover { background: #c1d5b5; }
+    .hero-secondary { border: 1px solid var(--border); color: var(--text); }
+    .hero-secondary:hover { background: var(--card); }
+    .hero-art { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+    .hero-stack { position: relative; width: min(100%, 22rem); aspect-ratio: 1 / 1.06; }
+    .polaroid { position: absolute; width: 76%; margin: 0; padding: .7rem .7rem .9rem; color: #242824; background: #eae8df; border: 1px solid #d3d0c6; border-radius: .35rem; box-shadow: 0 12px 30px #0005; }
+    .polaroid img, .polaroid-image { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .polaroid-image { overflow: hidden; background: #9eaf93; }
+    .polaroid-image img { object-fit: contain; }
+    .polaroid figcaption { display: flex; align-items: center; justify-content: space-between; padding-top: .65rem; font-size: clamp(.85rem, 1.5vw, 1.05rem); font-weight: 800; }
+    .polaroid-mark { color: #607b55; }
+    .polaroid-back { left: 1%; top: 2%; width: 72%; transform: rotate(-13deg); }
+    .polaroid-front { right: 1%; bottom: 2%; width: 74%; transform: rotate(7deg); z-index: 2; }
+    .polaroid-back { z-index: 1; }
+    .hero-about { min-width: 9rem; min-height: 2.85rem; padding: .65rem 1.15rem; font-size: .95rem; }
+    @media (min-width: 900px) {
+        .hero-layout { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); }
+        .hero-stack { width: min(100%, 25rem); }
+    }
+    @media (max-width: 480px) {
+        .hero-layout { padding: 1.5rem 1.1rem 2rem; border-radius: 1.25rem; gap: 2rem; min-height: auto; }
+        .hero-actions { gap: .6rem; }
+        .hero-cta, .hero-secondary { flex: 1 1 100%; }
+        .hero-stack { max-width: 16rem; }
+        .polaroid { padding: .45rem .45rem .65rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .hero-rotator-track { animation: none; }
+    }
+</style>
