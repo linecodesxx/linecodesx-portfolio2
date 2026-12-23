@@ -12,8 +12,8 @@ import Contact from "../sections/Contact.astro";
 import Skills from "../sections/Skills.astro";
 
 const siteUrl = new URL("/", Astro.site ?? "https://linecodesx.vercel.app").href;
-const yandexVerification = import.meta.env.PUBLIC_YANDEX_VERIFICATION;
-const googleVerification = import.meta.env.PUBLIC_GOOGLE_VERIFICATION;
+const yandexVerification = import.meta.env.PUBLIC_YANDEX_VERIFICATION || "dbd0e4ab6c6675bd";
+const googleVerification = import.meta.env.PUBLIC_GOOGLE_VERIFICATION || "dlo2vLc5F0zW2szwQ_o69PBSmFaLA-KTS5ytCPa6Ulg";
 const pageTitle = "Хачатур (linecodesx) — разработка сайтов и приложений";
 const pageDescription = "Хачатур, разработчик linecodesx. Создаю сайты для бизнеса, мобильные приложения и веб-сервисы. Портфолио, примеры работ и связь в Telegram.";
 const socialImage = new URL("/og-cover.png", siteUrl).href;
