@@ -188,8 +188,12 @@ import TelegramMark from "../components/TelegramMark.astro";
         .hero-layout { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); }
         .hero-stack { width: min(100%, 25rem); }
     }
+    @media (width < 768px) {
+        #home { padding-inline: 0; }
+        .hero-layout { padding: 2rem 1.25rem 2.5rem; border-radius: 0; gap: 2rem; min-height: auto; }
+        .hero-actions { flex-direction: column; align-items: stretch; }
+    }
     @media (max-width: 480px) {
-        .hero-layout { padding: 1.5rem 1.1rem 2rem; border-radius: 1.25rem; gap: 2rem; min-height: auto; }
         .hero-actions { gap: .6rem; }
         .hero-cta, .hero-secondary { flex: 1 1 100%; }
         .hero-stack { max-width: 16rem; }

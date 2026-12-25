@@ -318,3 +318,41 @@ test("FAQ changes selected answer without shifting contacts", async ({page}) => 
         expect(Math.abs(current.contact-baseline.contact)).toBeLessThan(2);
     }
 });
+
+test("phone shell is full bleed while project cards retain their shape", async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) >= 768, "Phone-specific layout");
+    await openPortfolio(page);
+    const geometry = await page.evaluate(() => {
+        const selectors = ["nav", "#home .hero-layout", "#about", "#projects", "#skills", "#faq", "#contact"];
+        return {
+            width: document.documentElement.clientWidth,
+            sections: selectors.map(selector => {
+                const element = document.querySelector(selector)!;
+                const rect = element.getBoundingClientRect();
+                return { selector, left: rect.left, right: rect.right, radius: getComputedStyle(element).borderTopLeftRadius };
+            }),
+            card: (() => {
+                const element = document.querySelector(".project-card")!;
+                const rect = element.getBoundingClientRect();
+                return { left: rect.left, right: rect.right, radius: parseFloat(getComputedStyle(element).borderTopLeftRadius) };
+            })(),
+        };
+    });
+    for (const section of geometry.sections) {
+        expect(section.left, section.selector).toBeCloseTo(0, 0);
+        expect(section.right, section.selector).toBeCloseTo(geometry.width, 0);
+    }
+    for (const section of geometry.sections.filter(s => ["nav", "#home .hero-layout", "#contact"].includes(s.selector))) {
+        expect(section.radius, section.selector).toBe("0px");
+    }
+    expect(geometry.card.left).toBeGreaterThan(0);
+    expect(geometry.card.right).toBeLessThan(geometry.width);
+    expect(geometry.card.radius).toBeGreaterThan(0);
+    await page.getByRole("button", { name: "Открыть меню" }).click();
+    const menu = page.locator("#mobile-menu");
+    await expect(menu).toBeVisible();
+    const menuRect = await menu.boundingBox();
+    expect(menuRect?.x).toBeCloseTo(0, 0);
+    expect(menuRect?.width).toBeCloseTo(geometry.width, 0);
+    await expect(menu).toHaveCSS("border-top-left-radius", "0px");
+});

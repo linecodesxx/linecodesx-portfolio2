@@ -57,7 +57,8 @@ const questions = [
   .faq-layout:has(#faq-q-5:checked) [data-answer="5"]{visibility:visible;opacity:1;pointer-events:auto;}
   @media(hover:hover) and (pointer:fine){.faq-choice:not(:has(input:checked)):hover{background:#bdc8b7;}}
   @media(max-width:850px){.faq-layout{grid-template-columns:1fr;gap:16px;}.faq-header{flex-direction:column;align-items:start;gap:12px;}.faq-answer{padding:24px;}.faq-answer h3{margin:0 0 16px;}}
-  @media(max-width:520px){.faq-section{margin:12px;padding:12px;}.faq-header{margin-bottom:20px;}.faq-header h2{font-size:clamp(36px,10vw,52px);}.faq-choice{min-height:60px;padding:10px 12px;gap:8px;}.faq-answer{padding:24px 20px;}.faq-answers{border-radius:16px;}}
+  @media(width < 768px){.faq-section{margin:0;padding:2rem 1.25rem;}}
+  @media(max-width:520px){.faq-header{margin-bottom:20px;}.faq-header h2{font-size:clamp(36px,10vw,52px);}.faq-choice{min-height:60px;padding:10px 12px;gap:8px;}.faq-answer{padding:24px 20px;}.faq-answers{border-radius:16px;}}
 </style>
 
 <script>

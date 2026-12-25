@@ -94,7 +94,8 @@ const groups = [
   .skill-link span{font-size:12px;}
   @media(hover:hover) and (pointer:fine){.skill-link:hover{background:#506a47;color:#f1f3eb;}}
   @media(max-width:900px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;}.skills-header{align-items:flex-start;flex-direction:column;gap:12px;}}
-  @media(max-width:520px){.skills-section{margin:12px;padding:12px;}.skills-header{margin-bottom:24px;}.skills-header h2{font-size:clamp(37px,11vw,56px);}.skills-grid{grid-template-columns:1fr;gap:24px;}.skill-group p{margin-bottom:12px;}.skill-tag{font-size:14px;min-height:36px;}}
+  @media(width < 768px){.skills-section{margin:0;padding:2rem 1.25rem;}}
+  @media(max-width:520px){.skills-header{margin-bottom:24px;}.skills-header h2{font-size:clamp(37px,11vw,56px);}.skills-grid{grid-template-columns:1fr;gap:24px;}.skill-group p{margin-bottom:12px;}.skill-tag{font-size:14px;min-height:36px;}}
 </style>
 <script>
   import gsap from "gsap";

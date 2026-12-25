@@ -15,7 +15,7 @@ const Navbar = () => {
 	}, []);
 
 	return (
-		<nav className="relative mx-auto my-4 w-[calc(100%_-_2rem)] max-w-[1540px] rounded-2xl bg-(--background) px-5 py-3 text-base text-(--text) sm:px-7 md:my-5">
+		<nav className="relative mx-auto my-4 w-[calc(100%_-_2rem)] max-w-[1540px] rounded-2xl bg-(--background) px-5 py-3 text-base text-(--text) sm:px-7 md:my-5 max-md:m-0 max-md:w-full max-md:rounded-none max-md:px-5">
 			{/* Desktop */}
 			<div className="hidden items-center justify-between gap-6 lg:flex">
 					<a href="#home" className="flex items-center gap-2 transition hover:text-(--text-secondary)">
@@ -54,7 +54,7 @@ const Navbar = () => {
 				</a>
 
 					<button
-						className="cursor-pointer rounded-full p-1"
+						className="cursor-pointer rounded-full p-1 max-md:flex max-md:min-h-11 max-md:min-w-11 max-md:items-center max-md:justify-center"
 						type="button"
 						aria-label={isOpen ? "Закрыть меню" : "Открыть меню"}
 						aria-expanded={isOpen}
@@ -67,7 +67,7 @@ const Navbar = () => {
 
 			{/* Mobile menu overlay */}
 			{isOpen && (
-					<div id="mobile-menu" className="absolute left-0 top-full z-50 mt-2 w-full rounded-3xl bg-(--background) p-6 shadow-xl lg:hidden">
+					<div id="mobile-menu" className="absolute left-0 top-full z-50 mt-2 w-full rounded-3xl bg-(--background) p-6 shadow-xl lg:hidden max-md:mt-0 max-md:rounded-none max-md:border-t max-md:border-(--border)">
 					<div className="flex flex-col gap-6 text-center">
 						{links.map((link) => (
 							<a

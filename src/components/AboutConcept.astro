@@ -46,7 +46,8 @@ const { sectionId = "about-concept", photoSrc } = Astro.props;
   .about-photo{width:100%;height:auto;max-height:300px;object-fit:cover;border-radius:12px;margin-top:20px;}
   @media(hover:hover) and (pointer:fine){.concept-links a:last-child:hover{background:#b8d0ac;}.concept-foot a:hover,.identity a:hover{color:#243b24;}}
   @media(max-width:850px){.concept-grid{grid-template-columns:1fr;gap:24px;}.concept-copy{padding-top:0;}.concept-foot{gap:20px;}}
-  @media(max-width:520px){.about-concept{margin:12px;padding:12px;}.concept-header{align-items:center;gap:12px;padding-bottom:4px;}.concept-header h2{font-size:clamp(38px,11vw,56px);}.identity{flex-direction:column;align-items:end;gap:2px;font-size:13px;}.concept-grid{padding:24px 0;}.lead{font-size:clamp(34px,9vw,46px);}.concept-copy p{font-size:18px;}.concept-copy p+p{margin-top:16px;}.concept-links{margin-top:20px;}.concept-foot{grid-template-columns:1fr;gap:16px;padding-top:8px;}.concept-foot article{padding-bottom:4px;}}
+  @media(width < 768px){.about-concept{margin:0;padding:2rem 1.25rem;}}
+  @media(max-width:520px){.concept-header{align-items:center;gap:12px;padding-bottom:4px;}.concept-header h2{font-size:clamp(38px,11vw,56px);}.identity{flex-direction:column;align-items:end;gap:2px;font-size:13px;}.concept-grid{padding:24px 0;}.lead{font-size:clamp(34px,9vw,46px);}.concept-copy p{font-size:18px;}.concept-copy p+p{margin-top:16px;}.concept-links{margin-top:20px;}.concept-foot{grid-template-columns:1fr;gap:16px;padding-top:8px;}.concept-foot article{padding-bottom:4px;}}
 </style>
 <script>
   import gsap from "gsap";

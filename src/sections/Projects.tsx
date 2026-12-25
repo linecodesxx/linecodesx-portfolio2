@@ -73,10 +73,10 @@ const Projects = () => {
 		<section
 			ref={sectionRef}
 			id="projects"
-			className="m-4 min-h-screen rounded-3xl p-4 md:m-6 md:p-6"
+			className="m-4 min-h-screen rounded-3xl p-4 md:m-6 md:p-6 max-md:m-0 max-md:rounded-none max-md:px-5 max-md:py-8"
 		>
 			{/* Mobile h2 */}
-			<div className="mb-10 lg:hidden">
+			<div className="mb-10 lg:hidden max-md:mb-6">
 				<h2 className="text-5xl font-bold text-(--surface) md:text-7xl">
 					Проекты
 				</h2>
