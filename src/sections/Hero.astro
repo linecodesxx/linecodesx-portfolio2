@@ -31,7 +31,7 @@ import TelegramMark from "../components/TelegramMark.astro";
                 </figure>
                 <figure class="polaroid polaroid-front">
                     <div class="polaroid-image"><img src="/memoji.png" width="420" height="420" alt="Мемодзи Хачатура за ноутбуком" fetchpriority="high" /></div>
-                    <figcaption><span>Пора писать код</span><span class="polaroid-mark" aria-hidden="true">✦</span></figcaption>
+                    <figcaption><span>Пора писать код</span></figcaption>
                 </figure>
             </div>
             <a class="hero-secondary hero-about" href="#about">Обо мне</a>
@@ -179,7 +179,6 @@ import TelegramMark from "../components/TelegramMark.astro";
     .polaroid-image { overflow: hidden; background: #9eaf93; }
     .polaroid-image img { object-fit: contain; }
     .polaroid figcaption { display: flex; align-items: center; justify-content: space-between; padding-top: .65rem; font-size: clamp(.85rem, 1.5vw, 1.05rem); font-weight: 800; }
-    .polaroid-mark { color: #607b55; }
     .polaroid-back { left: 1%; top: 2%; width: 72%; transform: rotate(-13deg); }
     .polaroid-front { right: 1%; bottom: 2%; width: 74%; transform: rotate(7deg); z-index: 2; }
     .polaroid-back { z-index: 1; }
