@@ -1,5 +1,7 @@
 // Intrinsic sizes keep screenshot proportions stable before images load.
 export const projectImageSizes: Record<string, { width: number; height: number }> = {
+	"/projects/little-doctor-1.webp": { width: 1440, height: 900 },
+	"/projects/little-doctor-2.webp": { width: 1440, height: 900 },
 	"/projects/project-3.1.png": {
 		"width": 2519,
 		"height": 1478

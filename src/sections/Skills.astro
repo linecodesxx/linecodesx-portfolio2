@@ -1,17 +1,16 @@
 ---
 import { projectForTechnology } from "../data/projects";
-import { _React, AstroIcon, Nestjs, NextjsIcon, Sass, TailwindIcon, TypescriptIcon } from "@dev.icons/react";
+import { _React, AstroIcon, NextjsIcon, TailwindIcon } from "@dev.icons/react";
 const orbitTech = [
   {name:"React",Icon:_React},{name:"Astro",Icon:AstroIcon},{name:"Next.js",Icon:NextjsIcon},
-  {name:"NestJS",Icon:Nestjs},{name:"TypeScript",Icon:TypescriptIcon},{name:"Tailwind",Icon:TailwindIcon},{name:"SCSS",Icon:Sass}
+  {name:"Tailwind",Icon:TailwindIcon}
 ];
 
 const groups = [
-  { title: "Frontend", description: "Интерфейсы и веб-сайты", items: ["React", "Astro", "Next.js", "TypeScript", "Tailwind CSS", "SCSS", "Sanity", "Radix UI", "GSAP"] },
-  { title: "Backend", description: "API и серверная логика", items: ["NestJS", "Go", "Express.js", "FastAPI", "Python", "Rust"] },
+  { title: "Frontend", description: "Интерфейсы и веб-сайты", items: ["React", "Astro", "Next.js", "Tailwind CSS", "Sanity", "Radix UI"] },
+  { title: "Backend", description: "API и серверная логика", items: ["Go", "Express.js", "FastAPI", "Python"] },
   { title: "Базы данных", description: "Хранение и работа с данными", items: ["PostgreSQL", "SQLite", "SQLAlchemy"] },
-  { title: "Mobile", description: "Нативные и кроссплатформенные приложения", items: ["Flutter", "Swift", "SwiftUI", "iOS", "MapKit", "Kotlin", "Jetpack Compose"] },
-  { title: "Инструменты", description: "Сборка, развёртывание и разработка", items: ["Docker", "Git", "GitHub Actions", "AI Agents"] },
+  { title: "Mobile", description: "Нативные и кроссплатформенные приложения", items: ["Flutter", "Swift", "SwiftUI", "iOS", "MapKit"] },
 ];
 ---
 <section id="skills" aria-labelledby="skills-heading" class="skills-section">
@@ -20,6 +19,8 @@ const groups = [
     <p>Инструменты подбираю под задачу, а не наоборот.</p>
   </header>
   <div class="skills-layout">
+  <details class="skills-disclosure">
+    <summary>Показать технологии <span aria-hidden="true"></span></summary>
   <div class="skills-grid">
     {groups.map((group) => (
       <article class="skill-group">
@@ -37,6 +38,7 @@ const groups = [
       </article>
     ))}
   </div>
+  </details>
   <div class="orbit-wrap">
     <div class="orbit-stage" data-skill-orbit aria-label="Интерактивная орбита технологий">
       <img class="orbit-center" src="/about/think_memoji.jpg" alt="" width="420" height="420" loading="lazy" decoding="async" />
@@ -82,10 +84,13 @@ const groups = [
   @media(prefers-reduced-motion:reduce){.orbit-ring,.orbit-counter{animation:none!important;}}
   @media(max-width:1000px){.skills-layout{grid-template-columns:1fr;}.orbit-wrap{display:none;}}
   .skill-group{min-width:0;}
-  .skill-group:last-child{grid-column:1/-1;text-align:center;}
-  .skill-group:last-child ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
-  .skill-group:last-child .skill-tag{display:flex;width:100%;height:100%;justify-content:center;text-align:center;}
-  @media(max-width:520px){.skill-group:last-child{text-align:left;}.skill-group:last-child ul{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .skills-disclosure{min-width:0;}
+  .skills-disclosure summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;cursor:pointer;font-size:17px;font-weight:750;border:1px solid #aeb9a8;border-radius:12px;padding:12px 16px;list-style:none;}
+  .skills-disclosure summary::-webkit-details-marker{display:none;}
+  .skills-disclosure summary span{width:9px;height:9px;border-bottom:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-right:4px;}
+  .skills-disclosure[open] summary span{transform:rotate(225deg);}
+  .skills-disclosure[open] summary{margin-bottom:20px;}
+  .skills-disclosure[data-wide] summary{display:none;}
   .skill-group h3{font-size:clamp(24px,2.4vw,36px);font-weight:750;line-height:1.15;}
   .skill-group p{margin:8px 0 16px;font-size:16px;line-height:1.45;color:#4d594e;}
   .skill-group ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0;}
@@ -103,6 +108,15 @@ const groups = [
   gsap.registerPlugin(ScrollTrigger);
   const section = document.getElementById("skills");
   if(section){
+    const disclosure = section.querySelector<HTMLDetailsElement>(".skills-disclosure");
+    const wide = window.matchMedia("(min-width: 768px)");
+    const syncDisclosure = () => {
+      if (!disclosure) return;
+      disclosure.open = wide.matches;
+      disclosure.toggleAttribute("data-wide", wide.matches);
+    };
+    syncDisclosure();
+    wide.addEventListener("change", syncDisclosure);
     const orbit=section.querySelector<HTMLElement>("[data-skill-orbit]");
     const mm = gsap.matchMedia();
     if(orbit) mm.add("(min-width: 1001px) and (prefers-reduced-motion: no-preference)",()=>{

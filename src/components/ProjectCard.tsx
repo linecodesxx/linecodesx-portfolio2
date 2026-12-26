@@ -11,9 +11,12 @@ interface ProjectCardProps {
 	link: string;
 	type: string;
 	linkLabel?: string;
+	secondaryLink?: string;
+	secondaryLinkLabel?: string;
+	highlights?: string[];
 }
 
-const ProjectCard = ({ id, name, description, imgs, link, type, linkLabel }: ProjectCardProps) => {
+const ProjectCard = ({ id, name, description, imgs, link, type, linkLabel, secondaryLink, secondaryLinkLabel, highlights }: ProjectCardProps) => {
 	const buttonLabel = linkLabel ?? (link.startsWith("https://github.com/") ? "На GitHub" : "Открыть сайт");
 	const [modalIndex, setModalIndex] = useState<number | null>(null);
 	const [activeImage, setActiveImage] = useState(0);
@@ -134,6 +137,7 @@ const ProjectCard = ({ id, name, description, imgs, link, type, linkLabel }: Pro
 					<p className="mb-2 text-sm font-bold uppercase tracking-wider text-(--accent)">{type}</p>
 					<h2 className="break-words text-3xl font-bold text-(--text) md:text-5xl">{name}</h2>
 					<p className="mt-3 text-base text-(--text) md:mt-5 md:text-lg">{description}</p>
+					{highlights && <ul className="mt-4 list-disc space-y-1 pl-5 text-base text-(--text) marker:text-(--accent)">{highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>}
 
 					{imgs.length > 0 && (
 						<>
@@ -207,9 +211,10 @@ const ProjectCard = ({ id, name, description, imgs, link, type, linkLabel }: Pro
 					)}
 
 					{link && (
-						<a href={link} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-(--primary) px-5 font-bold text-(--button-text) transition hover:bg-(--primary-dark)">
-							{buttonLabel}
-						</a>
+						<div className="mt-6 flex flex-wrap gap-3">
+							<a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-(--primary) px-5 font-bold text-(--button-text) transition hover:bg-(--primary-dark)">{buttonLabel}</a>
+							{secondaryLink && <a href={secondaryLink} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-full border border-(--primary) px-5 font-bold text-(--text) transition hover:bg-(--surface)">{secondaryLinkLabel ?? "Открыть второй вариант"}</a>}
+						</div>
 					)}
 				</article>
 

@@ -150,7 +150,7 @@ test("technology orbit fits its column", async ({ page }) => {
     test.skip((page.viewportSize()?.width ?? 0) < 1024, "Desktop orbit");
     await openPortfolio(page);
     const icons = page.locator("#skills .orbit-tech");
-    await expect(icons).toHaveCount(7);
+    await expect(icons).toHaveCount(4);
     const bounds = await icons.evaluateAll(buttons => buttons.map(button => {
         const stage = button.closest(".orbit-stage")!.getBoundingClientRect();
         const icon = button.getBoundingClientRect();
@@ -263,6 +263,7 @@ test("project marker aligns with the active project label", async ({ page }) => 
 test("skill tags navigate to a project using that technology", async ({ page }) => {
 	await openPortfolio(page);
 	await page.locator("#skills").scrollIntoViewIfNeeded();
+	if ((page.viewportSize()?.width ?? 0) < 768) await page.locator('#skills summary').click();
 	const links = page.locator('#skills a.skill-link');
 	expect(await links.count()).toBeGreaterThan(12);
 	const destinations = await links.evaluateAll(elements => elements.map(element => element.getAttribute('href')!));
@@ -295,12 +296,25 @@ test("pinned sidebar and last project finish at the same bottom edge", async ({ 
 	})).toBeLessThan(2);
 });
 
-test("hero keeps rotating services and displays technology without dropdown", async ({ page }) => {
+test("hero keeps rotating services and technologies collapse on phones", async ({ page }) => {
     await openPortfolio(page);
     await expect(page.locator("#home .hero-rotator-track > span")).toHaveText(["сайтов", "приложений", "сервисов", "сайтов"]);
     await expect(page.getByText("developer.ts", { exact: true })).toHaveCount(0);
-    await expect(page.locator("#skills details")).toHaveCount(0);
-    await expect(page.locator("#skills .skill-group")).toHaveCount(5);
+    const disclosure = page.locator("#skills details");
+    await expect(disclosure).toHaveCount(1);
+    await expect(page.locator("#skills .skill-group")).toHaveCount(4);
+    await expect(page.locator("#skills").getByText("Rust", { exact: true })).toHaveCount(0);
+    if ((page.viewportSize()?.width ?? 0) < 768) {
+        await expect(disclosure).not.toHaveAttribute("open", "");
+        await disclosure.locator("summary").click();
+        await expect(disclosure).toHaveAttribute("open", "");
+        await expect(disclosure.locator(".skill-group").first()).toBeVisible();
+        await disclosure.locator("summary").click();
+        await expect(disclosure.locator(".skill-group").first()).toBeHidden();
+    } else {
+        await expect(disclosure).toHaveAttribute("open", "");
+        await expect(disclosure.locator("summary")).toBeHidden();
+    }
 });
 
 test("FAQ changes selected answer without shifting contacts", async ({page}) => {
@@ -355,4 +369,16 @@ test("phone shell is full bleed while project cards retain their shape", async (
     expect(menuRect?.x).toBeCloseTo(0, 0);
     expect(menuRect?.width).toBeCloseTo(geometry.width, 0);
     await expect(menu).toHaveCSS("border-top-left-radius", "0px");
+});
+
+test("Little Doctor is presented as two demo versions", async ({ page }) => {
+    await openPortfolio(page);
+    const card = page.locator("#project-6");
+    await expect(card).toContainText("макеты");
+    await expect(card).toContainText("Версия для слабовидящих");
+    await expect(card).toContainText("демонстрационные");
+    await expect(card.getByRole("link", { name: "Версия 1", exact: true })).toHaveAttribute("href", "https://little-doctor-preview.vercel.app/");
+    await expect(card.getByRole("link", { name: "Версия 2", exact: true })).toHaveAttribute("href", "https://little-doctor-preview.vercel.app/instagram/");
+    await expect(card).not.toContainText(/instagram|инстаграм/i);
+    await expect(page.locator("#about")).toContainText("Использую ИИ как партнёра");
 });

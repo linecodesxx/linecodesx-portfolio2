@@ -113,7 +113,7 @@ const Projects = () => {
 
 					<main className="min-w-0 [&>.project-card:last-of-type]:mb-0">
 					{projects.map((project) => (
-						<ProjectCard key={project.id} id={project.id} name={project.name} description={project.description} imgs={project.imgs} link={project.link} type={project.type} linkLabel={project.linkLabel}/>
+						<ProjectCard key={project.id} id={project.id} name={project.name} description={project.description} imgs={project.imgs} link={project.link} type={project.type} linkLabel={project.linkLabel} secondaryLink={project.secondaryLink} secondaryLinkLabel={project.secondaryLinkLabel} highlights={project.highlights}/>
 					))}
 				</main>
 			</div>

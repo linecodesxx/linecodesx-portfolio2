@@ -1,5 +1,18 @@
 export const projects = [
 	{
+		id: 6,
+		name: "Little Doctor",
+		description: "Два интерактивных дизайн-макета сайта семейной стоматологии. Оба варианта пока демонстрационные, не официальный сайт клиники.",
+		highlights: ["Адаптивный дизайн для телефона и компьютера", "Версия для слабовидящих: размер текста и контраст", "SEO-friendly: техническая подготовка к индексации", "Каталог врачей с фильтрами и контакты для записи"],
+		imgs: ["/projects/little-doctor-1.webp", "/projects/little-doctor-2.webp"],
+		link: "https://little-doctor-preview.vercel.app/",
+		linkLabel: "Версия 1",
+		secondaryLink: "https://little-doctor-preview.vercel.app/instagram/",
+		secondaryLinkLabel: "Версия 2",
+		stack: ["Astro", "Tailwind CSS"],
+		type: "Дизайн-концепции · макеты",
+	},
+	{
 		id: 0,
 		name: "Портфолио сторисмейкера anievayy",
 		description: "Автор сама обновляет портфолио: добавляет работы и раскладывает их по категориям без помощи разработчика.",
